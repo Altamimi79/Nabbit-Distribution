@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — NABBIT</title>
+<meta name="description" content="NABBIT privacy policy: no ads, no trackers, no account, local history.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="../assets/logo/nabbit-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles/site.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand"><img src="../assets/logo/nabbit-mark.svg" alt=""> NABBIT</div>
+    <nav><a href="../">Home</a><a href="../changelog/">Changelog</a><a href="../#faq">FAQ</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Privacy policy</h2>
+    <p class="lead">Last updated 2026-11-28 · Version 1.0.0</p>
+    <div class="card">
+      <p>NABBIT is designed so that your links, downloads and library stay on your device.</p>
+      <ul class="clean" style="margin-top:16px">
+        <li>No advertising and no advertising SDKs.</li>
+        <li>No analytics, no behavioural tracking, no crash reporting service.</li>
+        <li>No account, no sign-in.</li>
+        <li>History and library are stored locally and never uploaded.</li>
+        <li>No credentials, cookies or session tokens are collected.</li>
+        <li>No device identifiers, location, contacts, camera or microphone access.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Network requests</h2>
+    <div class="card">
+      <ul class="clean">
+        <li><strong>Source host</strong> of the link you submit — a HEAD or one-byte Range request to learn the content type and size, then the download itself.</li>
+        <li><strong>Public oEmbed endpoints</strong> for YouTube, TikTok and X — only to read the public title, author and thumbnail.</li>
+        <li><strong>Official GitHub release API</strong> — only to read the latest published version when the updater runs.</li>
+        <li><strong>Public thumbnails</strong> returned by the source — to display a preview.</li>
+      </ul>
+      <p class="note" style="margin-top:16px">No other destination is contacted. There is no telemetry endpoint, no remote configuration and no A/B service.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Permissions</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>INTERNET</code></td><td>fetch the media and metadata you requested</td></tr>
+          <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>respect the Wi-Fi-only setting</td></tr>
+          <tr><td><code>POST_NOTIFICATIONS</code></td><td>show download progress and completion</td></tr>
+          <tr><td><code>FOREGROUND_SERVICE</code> · <code>DATA_SYNC</code></td><td>keep a download alive in the background</td></tr>
+          <tr><td><code>REQUEST_INSTALL_PACKAGES</code></td><td>hand a verified update to the Android installer</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:16px">NABBIT does not request storage, media, location, contacts, camera or microphone permissions.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Storage</h2>
+    <div class="card">
+      <p>Android 10+: files are written through MediaStore into <code>Movies/NABBIT</code>, <code>Music/NABBIT</code> or <code>Downloads/NABBIT</code>. Android 8–9: the app-specific external folder, removed when the app is uninstalled. The in-app library lists only files NABBIT created; it never scans your whole media collection.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="card"><p>Privacy questions can be raised through the issue tracker of the official GitHub repository.</p></div>
+  </section>
+</main>
+<footer class="site"><div class="wrap row"><span>NABBIT · Your Links. Your Media. Your Control.</span><span><a href="../">Home</a> · <a href="../changelog/">Changelog</a></span></div></footer>
+</body>
+</html>
