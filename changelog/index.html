@@ -21,6 +21,20 @@
     <p class="lead">Semantic versioning. Every release is published with a SHA-256 checksum.</p>
 
     <div class="card" style="margin-bottom:18px">
+      <h3>2.1.0 (build 17) — 2026-11-29</h3>
+      <ul class="clean">
+        <li>Update checker now compares the real Android versionCode, understands tags such as <code>v2.0.0-vc16</code>, and reads the SHA-256 digest published by GitHub.</li>
+        <li>Updates retry transient feed/download failures, reject truncated or mismatched APKs, and verify package name, versionCode and signer certificate before opening the installer.</li>
+        <li>Remove Object: capped exponential backoff, resumable jobs after polling failures, no duplicate upload on retry, download size/SHA-256 checks and a real backend error message.</li>
+        <li>Original videos are never used as cache files; the app always works on a private copy and keeps the user's source file.</li>
+        <li>API keys are sent only in the <code>X-Api-Key</code> header. Legacy query-string keys are stripped before download and access-log redaction covers query strings and headers.</li>
+        <li>Settings defaults migrate once and never overwrite a saved URL or key. Room no longer falls back to destructive migration.</li>
+        <li>Backend: 415 for unsupported/audio-only uploads, safe deletion of active jobs, SHA-256 and result size in job responses, explicit timeout/cancel error codes.</li>
+        <li>Signed with the original NABBIT production certificate; versionCode 17 upgrades every 2.0.0 build without clearing data.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
       <h3>2.0.0 (build 16) — 2026-11-29</h3>
       <ul class="clean">
         <li>Fixed empty Service URL and API key fields after upgrading from 1.4.0.</li>

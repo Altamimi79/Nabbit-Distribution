@@ -130,16 +130,16 @@
     <p class="lead">Signed APK, published with a SHA-256 checksum. Android 8.0 or newer.</p>
     <div class="card release">
       <div>
-        <div class="version" id="releaseVersion">v1.0.0</div>
-        <div class="meta" id="releaseMeta">NABBIT 1.0.0 · initial public release</div>
+        <div class="version" id="releaseVersion">v2.1.0</div>
+        <div class="meta" id="releaseMeta">NABBIT 2.1.0 (build 17) · 3.56 MB · signed APK + SHA-256</div>
         <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-gold" id="downloadApk" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/latest">Download APK</a>
-          <a class="btn btn-ghost" id="downloadChecksum" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/latest">SHA-256</a>
+          <a class="btn btn-gold" id="downloadApk" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.0/Nabbit-2.1.0-release.apk">Download APK</a>
+          <a class="btn btn-ghost" id="downloadChecksum" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.0/Nabbit-2.1.0-release.apk.sha256">SHA-256</a>
         </div>
       </div>
       <div>
         <div class="meta" style="margin-bottom:8px">Release notes</div>
-        <div class="notes" id="releaseNotes">Loading the latest release information…</div>
+        <div class="notes" id="releaseNotes">NABBIT 2.1.0 updates the checker, Remove Object reliability, settings safety and API-key handling. Signed with the original NABBIT certificate.</div>
       </div>
     </div>
     <p class="note" style="margin-top:18px">Always install from this page or the official release feed. A modified APK will fail the signature check and the in-app updater will refuse to update it.</p>
@@ -150,7 +150,7 @@
     <div class="grid grid-2">
       <div class="card">
         <h3>1 · Download</h3>
-        <p>Grab <code>Nabbit-2.0.0-release.apk</code> from the latest release. Verify it against the published <code>.sha256</code> file.</p>
+        <p>Grab <code>Nabbit-2.1.0-release.apk</code> from the latest release. Verify it against the published <code>.sha256</code> file.</p>
       </div>
       <div class="card">
         <h3>2 · Allow the installer</h3>
@@ -190,11 +190,17 @@
 <script>
 (function () {
   var API = "https://api.github.com/repos/Altamimi79/Nabbit-Distribution/releases/latest";
+  // Static fallback: these links are valid even when the GitHub API or JavaScript fails.
+  var FALLBACK_VERSION = "2.1.0";
+  var FALLBACK_CODE = "17";
+  var FALLBACK_APK = "https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.0/Nabbit-2.1.0-release.apk";
+  var FALLBACK_SHA = FALLBACK_APK + ".sha256";
   var versionEl = document.getElementById("releaseVersion");
   var metaEl = document.getElementById("releaseMeta");
   var notesEl = document.getElementById("releaseNotes");
   var apkEl = document.getElementById("downloadApk");
   var sumEl = document.getElementById("downloadChecksum");
+  var heroEl = document.getElementById("heroDownload");
 
   function fmtSize(bytes) {
     if (!bytes) return "";
@@ -202,25 +208,45 @@
     return mb >= 1 ? mb.toFixed(2) + " MB" : Math.round(bytes / 1024) + " KB";
   }
 
-  fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+  function versionCode(tag, body) {
+    var match = String(tag || "").match(/(?:vc|build)[._-]?\s*(\d+)/i);
+    if (!match) match = String(body || "").match(/version[\s_-]*code\s*[=:#-]?\s*(\d+)/i);
+    return match ? match[1] : "";
+  }
+
+  function controller() {
+    if (typeof AbortController === "undefined") return undefined;
+    var c = new AbortController();
+    setTimeout(function () { c.abort(); }, 8000);
+    return c;
+  }
+
+  // Keep the static release card usable no matter what the API does.
+  apkEl.href = FALLBACK_APK;
+  sumEl.href = FALLBACK_SHA;
+  heroEl.href = FALLBACK_APK;
+
+  fetch(API, { headers: { Accept: "application/vnd.github+json" }, signal: controller() })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (release) {
-      var tag = release.tag_name || "v1.0.0";
+      var tag = release.tag_name || ("v" + FALLBACK_VERSION);
+      var version = tag.replace(/^v/i, "");
+      var code = versionCode(tag, release.body) || FALLBACK_CODE;
       var assets = release.assets || [];
       var apk = assets.filter(function (a) { return /\.apk$/i.test(a.name); })[0];
       var sum = assets.filter(function (a) { return /\.sha256$/i.test(a.name); })[0];
-      versionEl.textContent = tag;
+      versionEl.textContent = "v" + version + " · build " + code;
       var published = release.published_at ? release.published_at.slice(0, 10) : "";
-      metaEl.textContent = "NABBIT " + tag.replace(/^v/, "") +
+      metaEl.textContent = "NABBIT " + version + " (build " + code + ")" +
         (apk ? " · " + fmtSize(apk.size) : "") + (published ? " · " + published : "");
       notesEl.textContent = (release.body || "No release notes.").trim();
-      if (apk) { apkEl.href = apk.browser_download_url; }
+      if (apk) { apkEl.href = apk.browser_download_url; heroEl.href = apk.browser_download_url; }
       if (sum) { sumEl.href = sum.browser_download_url; }
-      document.getElementById("heroDownload").href =
-        apk ? apk.browser_download_url : release.html_url;
     })
     .catch(function () {
-      notesEl.textContent = "Could not read the release feed right now. Open the official releases page for the latest build.";
+      // Never replace the working static card with an empty/old version.
+      notesEl.textContent = "Live release data is unavailable right now. The buttons above still point to the official v" +
+        FALLBACK_VERSION + " APK and its SHA-256 checksum on GitHub Releases.";
     });
 })();
 </script>
