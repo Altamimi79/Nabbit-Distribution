@@ -21,6 +21,15 @@
     <p class="lead">Semantic versioning. Every release is published with a SHA-256 checksum.</p>
 
     <div class="card" style="margin-bottom:18px">
+      <h3>2.0.0 (build 16) — 2026-11-29</h3>
+      <ul class="clean">
+        <li>Fixed empty Service URL and API key fields after upgrading from 1.4.0.</li>
+        <li>Saved values always take precedence; the original service defaults are restored only when no value is stored.</li>
+        <li>One-time migration never overwrites custom service settings.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
       <h3>2.0.0 — 2026-11-29</h3>
       <ul class="clean">
         <li>Remove Object workflow: select a region, upload, follow progress, and save the result to MediaStore.</li>
