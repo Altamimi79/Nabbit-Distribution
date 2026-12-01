@@ -21,6 +21,16 @@
     <p class="lead">Semantic versioning. Every release is published with a SHA-256 checksum.</p>
 
     <div class="card" style="margin-bottom:18px">
+      <h3>2.1.1 (build 18) — 2026-12-01</h3>
+      <ul class="clean">
+        <li>Snapchat share links such as <code>snapchat.com/t/...</code> now work when the page has no <code>og:video</code>.</li>
+        <li>Reads the embedded <code>&lt;video src&gt;</code> / <code>&lt;source src&gt;</code> player URL Snapchat uses, with the Snapchat CDN Referer headers.</li>
+        <li>Regression tests cover embedded video, source fallback and <code>blob:</code> rejection.</li>
+        <li>Source repository now publishes matching tags/releases; APK remains only in the distribution repository.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
       <h3>2.1.0 (build 17) — 2026-11-29</h3>
       <ul class="clean">
         <li>Update checker now compares the real Android versionCode, understands tags such as <code>v2.0.0-vc16</code>, and reads the SHA-256 digest published by GitHub.</li>
