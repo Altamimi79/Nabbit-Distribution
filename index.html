@@ -38,7 +38,7 @@
     <p class="tagline">Your Links. Your Media. Your Control.</p>
     <p class="tagline-ar">روابطك. وسائطك. تحكمك.</p>
     <div class="cta">
-      <a class="btn btn-gold" id="heroDownload" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.1/Nabbit-2.1.1-release.apk">
+      <a class="btn btn-gold" id="heroDownload" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.2.0/Nabbit-2.2.0-release.apk">
         Download for Android
       </a>
       <a class="btn btn-ghost" href="https://github.com/Altamimi79/Nabbit-Distribution/releases">Release notes</a>
@@ -130,16 +130,16 @@
     <p class="lead">Signed APK, published with a SHA-256 checksum. Android 8.0 or newer.</p>
     <div class="card release">
       <div>
-        <div class="version" id="releaseVersion">v2.1.1</div>
-        <div class="meta" id="releaseMeta">NABBIT 2.1.1 (build 18) · 3.56 MB · signed APK + SHA-256</div>
+        <div class="version" id="releaseVersion">v2.2.0</div>
+        <div class="meta" id="releaseMeta">NABBIT 2.2.0 (build 19) · 3.58 MB · signed APK + SHA-256</div>
         <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-gold" id="downloadApk" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.1/Nabbit-2.1.1-release.apk">Download APK</a>
-          <a class="btn btn-ghost" id="downloadChecksum" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.1/Nabbit-2.1.1-release.apk.sha256">SHA-256</a>
+          <a class="btn btn-gold" id="downloadApk" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.2.0/Nabbit-2.2.0-release.apk">Download APK</a>
+          <a class="btn btn-ghost" id="downloadChecksum" href="https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.2.0/Nabbit-2.2.0-release.apk.sha256">SHA-256</a>
         </div>
       </div>
       <div>
         <div class="meta" style="margin-bottom:8px">Release notes</div>
-        <div class="notes" id="releaseNotes">NABBIT 2.1.1 fixes Snapchat share links that embed the player in &lt;video&gt; instead of og:video, while keeping the 2.1.0 reliability and security fixes.</div>
+        <div class="notes" id="releaseNotes">NABBIT 2.2.0 adds automatic watermark detection and removal after downloads, with original-file fallback, plus the 2.1.x reliability/security fixes.</div>
       </div>
     </div>
     <p class="note" style="margin-top:18px">Always install from this page or the official release feed. A modified APK will fail the signature check and the in-app updater will refuse to update it.</p>
@@ -150,7 +150,7 @@
     <div class="grid grid-2">
       <div class="card">
         <h3>1 · Download</h3>
-        <p>Grab <code>Nabbit-2.1.1-release.apk</code> from the latest release. Verify it against the published <code>.sha256</code> file.</p>
+        <p>Grab <code>Nabbit-2.2.0-release.apk</code> from the latest release. Verify it against the published <code>.sha256</code> file.</p>
       </div>
       <div class="card">
         <h3>2 · Allow the installer</h3>
@@ -191,9 +191,9 @@
 (function () {
   var API = "https://api.github.com/repos/Altamimi79/Nabbit-Distribution/releases/latest";
   // Static fallback: these links are valid even when the GitHub API or JavaScript fails.
-  var FALLBACK_VERSION = "2.1.1";
-  var FALLBACK_CODE = "18";
-  var FALLBACK_APK = "https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.1.1/Nabbit-2.1.1-release.apk";
+  var FALLBACK_VERSION = "2.2.0";
+  var FALLBACK_CODE = "19";
+  var FALLBACK_APK = "https://github.com/Altamimi79/Nabbit-Distribution/releases/download/v2.2.0/Nabbit-2.2.0-release.apk";
   var FALLBACK_SHA = FALLBACK_APK + ".sha256";
   var versionEl = document.getElementById("releaseVersion");
   var metaEl = document.getElementById("releaseMeta");

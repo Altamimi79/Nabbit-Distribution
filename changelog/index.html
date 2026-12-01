@@ -21,6 +21,17 @@
     <p class="lead">Semantic versioning. Every release is published with a SHA-256 checksum.</p>
 
     <div class="card" style="margin-bottom:18px">
+      <h3>2.2.0 (build 19) — 2026-12-01</h3>
+      <ul class="clean">
+        <li>Automatic watermark detection and removal after downloads; no rectangle required.</li>
+        <li>If no watermark is found, or detection/cleaning fails, times out or the backend is older, the original video is saved untouched.</li>
+        <li>Settings: auto-remove watermarks and keep an original copy. Studio has a one-tap auto button.</li>
+        <li>CPU-only detection: one sampling pass, temporal gradient median, border prior, static-scene guard, moving windows and SHA-256 verified result.</li>
+        <li>Production backend upgraded to 2.2.0 with rollback image and data backup.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
       <h3>2.1.1 (build 18) — 2026-12-01</h3>
       <ul class="clean">
         <li>Snapchat share links such as <code>snapchat.com/t/...</code> now work when the page has no <code>og:video</code>.</li>
